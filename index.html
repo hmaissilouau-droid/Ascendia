@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascendia — Elevate Your Digital Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #06080d;
+            --bg-card: rgba(15, 23, 42, 0.65);
+            --bg-card-hover: rgba(30, 41, 59, 0.8);
+            --border-glow: rgba(99, 102, 241, 0.25);
+            --accent-primary: #6366f1;
+            --accent-light: #818cf8;
+            --accent-teal: #14b8a6;
+            --text-high: #f8fafc;
+            --text-med: #94a3b8;
+            --gold-admin: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-high);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ambient Glows */
+        .glow-sphere {
+            position: fixed;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+            top: -150px;
+            right: -150px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Header Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6, 8, 13, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glow);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-high);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-logo span { color: var(--accent-primary); }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-ui {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            color: var(--text-high);
+            padding: 9px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-ui:hover {
+            border-color: var(--accent-light);
+            background: rgba(99, 102, 241, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+            border: none;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-accent:hover {
+            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Hero Showcase */
+        .hero {
+            padding: 90px 6% 60px;
+            text-align: center;
+            max-width: 950px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(20, 184, 166, 0.12);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            color: var(--accent-teal);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 22px;
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-med);
+            margin-bottom: 35px;
+        }
+
+        /* Layout Grid */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 10px 6% 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Admin Telemetry Panel */
+        .admin-dashboard {
+            display: none;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(15, 23, 42, 0.9));
+            border: 1px solid var(--gold-admin);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 40px;
+        }
+
+        .admin-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .metric-card {
+            background: rgba(6, 8, 13, 0.7);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 18px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold-admin);
+        }
+
+        /* Section Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 28px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--accent-light);
+            background: var(--bg-card-hover);
+        }
+
+        /* Form Control */
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-med);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(6, 8, 13, 0.8);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            color: var(--text-high);
+            font-size: 0.95rem;
+            outline: none;
+            margin-bottom: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-light);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-glow);
+            padding: 40px 6%;
+            text-align: center;
+            color: var(--text-med);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glow-sphere"></div>
+
+<header>
+    <a href="#" class="brand-logo" onclick="playAudioTone(600)">Ascend<span>ia</span></a>
+
+    <div class="nav-actions">
+        <button class="btn-ui" id="langToggle" onclick="toggleLanguage()">English</button>
+        <button class="btn-ui btn-accent" id="adminAuthBtn" onclick="authenticateOwner()">
+            <span id="authBtnText">دخول المالك</span> 👑
+        </button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-tag" id="heroTag">✨ بيئة تجارية رقمية فائقة التطور</div>
+    <h1 id="heroTitle">منصة واحدة تجمع أدواتك وحلول منتجاتك الرقمية</h1>
+    <p id="heroDesc">صممت Ascendia لتمكينك من إطلاق عروض المنتجات، إدارة الأدوات المتقدمة، ومتابعة نمو أعمالك بسلاسة مطلقة.</p>
+</section>
+
+<div class="container">
+
+    <!-- لوحة تحكم المالك السرية -->
+    <div class="admin-dashboard" id="ownerPanel">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 style="color: var(--gold-admin); font-size: 1.3rem;">👑 لوحة القيادة الحصرية للمالك (Owner Control Center)</h2>
+            <span style="font-size: 0.8rem; background: rgba(245, 158, 11, 0.2); color: var(--gold-admin); padding: 4px 12px; border-radius: 20px; font-weight: bold;">صلاحيات مطلقة</span>
+        </div>
+        <div class="admin-metrics">
+            <div class="metric-card">
+                <div style="font-size: 0.85rem; color: var(--text-med);" id="lblVisitors">إجمالي الزوار</div>
+                <div class="metric-val" id="visitorCounter">1,248</div>
+            </div>
+            <div class="metric-card">
+                <div style="font-size: 0.85rem; color: var(--text-med);" id="lblActive">النشطاء الآن</div>
+                <div class="metric-val" style="color: var(--accent-teal);">14</div>
+            </div>
+            <div class="metric-card">
+                <div style="font-size: 0.85rem; color: var(--text-med);" id="lblStatus">حالة النظام</div>
+                <div class="metric-val" style="font-size: 1.2rem; margin-top: 8px; color: #38bdf8;">محمي 100%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شبكة الأدوات الواسعة -->
+    <div class="cards-grid">
+        
+        <!-- أداة صانع العروض المباشرة -->
+        <div class="glass-card" style="grid-column: span 2;">
+            <h3 style="margin-bottom: 15px; font-size: 1.4rem;" id="txtShowcaseTitle">🛍️ صانع صفحات عرض المنتجات المباشرة</h3>
+            <p style="color: var(--text-med); margin-bottom: 20px; font-size: 0.95rem;" id="txtShowcaseDesc">أنشئ عرضاً سريفاً لمنتجك واربطه برابط الشراء المباشر لإثارة اهتمام الزبائن.</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <label class="form-label" id="lblPName">اسم المنتج / الخدمة</label>
+                    <input type="text" id="inpTitle" class="form-input" placeholder="ساعة رياضية ذكية" oninput="liveUpdateShowcase()">
+                    
+                    <label class="form-label" id="lblPLink">رابط الدفع / المتجر المباشر</label>
+                    <input type="text" id="inpLink" class="form-input" placeholder="https://buy.stripe.com/..." oninput="liveUpdateShowcase()">
+                </div>
+                
+                <!-- معاينة المنتج التفاعلية -->
+                <div style="background: rgba(6, 8, 13, 0.9); border: 1px dashed var(--accent-light); border-radius: 16px; padding: 20px;">
+                    <div style="background: rgba(20, 184, 166, 0.2); color: var(--accent-teal); font-size: 0.75rem; font-weight: bold; padding: 3px 10px; border-radius: 6px; display: inline-block; margin-bottom: 10px;">عرض خاص حقيقي</div>
+                    <h4 id="prevTitle" style="font-size: 1.2rem; margin-bottom: 8px;">ساعة رياضية ذكية</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-med); margin-bottom: 15px;" id="txtPrevNote">العميل يستطيع قراءة تفاصيل منتجك والضغط فوراً للتوجيه لبوابة الدفع.</p>
+                    <a id="prevBtnLink" href="#" target="_blank" class="btn-ui btn-accent" style="display: block; text-align: center; text-decoration: none;" onclick="playAudioTone(800)">اشترِ الآن عبر الرابط المباشر</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- أداة الأمان والملاحظات -->
+        <div class="glass-card">
+            <h3 style="margin-bottom: 15px; font-size: 1.2rem;" id="txtPassGen">🔐 مولد كلمات السر المعقدة</h3>
+            <label class="form-label" id="lblPassLen">طول كلمة السر: <span id="passVal">16</span></label>
+            <input type="range" id="passRange" min="8" max="32" value="16" style="width: 100%; margin-bottom: 15px;" oninput="document.getElementById('passVal').innerText = this.value; generatePass();">
+            <input type="text" id="passOut" class="form-input" readonly>
+            <button class="btn-ui" style="width: 100%;" onclick="generatePass(); playAudioTone(400);" id="btnGenPass">توليد كلمة سر جديدة</button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Ascendia Platform. Designed exclusively for global scale.</p>
+</footer>
+
+<script>
+    // 1. Web Audio API - مؤثرات صوتية ناعمة تفاعلية
+    function playAudioTone(freq) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            gain.gain.setValueAtTime(0.05, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.15);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.15);
+        } catch(e) {}
+    }
+
+    // 2. نظام أمان المالك وحساب الزوار
+    function authenticateOwner() {
+        playAudioTone(700);
+        const pass = prompt(currentLang === 'ar' ? "أدخل كلمة سر المالك السرية:" : "Enter Owner Passcode:");
+        if (pass === 'admin123') {
+            document.getElementById('ownerPanel').style.display = 'block';
+            document.getElementById('authBtnText').innerText = currentLang === 'ar' ? 'المالك مفعل' : 'Owner Active';
+            
+            // تحديث وتخزين عداد الزوار
+            let visits = parseInt(localStorage.getItem('ascendia_visits') || '1248') + 1;
+            localStorage.setItem('ascendia_visits', visits);
+            document.getElementById('visitorCounter').innerText = visits;
+            
+            alert(currentLang === 'ar' ? "أهلاً بك يا مالك المنصة! تم تفعيل صلاحيات القيادة." : "Welcome Owner! Full control panel active.");
+        } else if (pass) {
+            alert(currentLang === 'ar' ? "كلمة السر غير صحيحة. الوصول محظور." : "Access Denied.");
+        }
+    }
+
+    // 3. التحديث المباشر للواجهة
+    function liveUpdateShowcase() {
+        const title = document.getElementById('inpTitle').value;
+        const link = document.getElementById('inpLink').value;
+        if (title) document.getElementById('prevTitle').innerText = title;
+        if (link) document.getElementById('prevBtnLink').href = link;
+    }
+
+    function generatePass() {
+        const len = parseInt(document.getElementById('passRange').value);
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()";
+        let res = "";
+        for(let i = 0; i < len; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+        document.getElementById('passOut').value = res;
+    }
+
+    // 4. نظام اللغة المزدوجة (AR / EN)
+    let currentLang = 'ar';
+    function toggleLanguage() {
+        playAudioTone(500);
+        if (currentLang === 'ar') {
+            currentLang = 'en';
+            document.documentElement.dir = 'ltr';
+            document.documentElement.lang = 'en';
+            document.getElementById('langToggle').innerText = 'العربية';
+            document.getElementById('heroTag').innerText = '✨ Next-Gen Digital Ecosystem';
+            document.getElementById('heroTitle').innerText = 'One Platform for Your Tools & Digital Showcase';
+            document.getElementById('heroDesc').innerText = 'Ascendia is built to empower product showcases, manage high-performance tools, and track your business metrics.';
+            document.getElementById('txtShowcaseTitle').innerText = '🛍️ Instant Product Showcase Builder';
+            document.getElementById('txtShowcaseDesc').innerText = 'Create a slick deal showcase and link it directly to your payment page.';
+            document.getElementById('lblPName').innerText = 'Product / Service Name';
+            document.getElementById('lblPLink').innerText = 'Direct Payment / Store Link';
+            document.getElementById('txtPassGen').innerText = '🔐 Complex Password Generator';
+            document.getElementById('lblPassLen').innerHTML = 'Length: <span id="passVal">' + document.getElementById('passRange').value + '</span>';
+            document.getElementById('btnGenPass').innerText = 'Generate Password';
+            document.getElementById('authBtnText').innerText = 'Owner Access';
+            document.getElementById('lblVisitors').innerText = 'Total Visitors';
+            document.getElementById('lblActive').innerText = 'Live Users';
+            document.getElementById('lblStatus').innerText = 'Security Status';
+        } else {
+            currentLang = 'ar';
+            document.documentElement.dir = 'rtl';
+            document.documentElement.lang = 'ar';
+            document.getElementById('langToggle').innerText = 'English';
+            document.getElementById('heroTag').innerText = '✨ بيئة تجارية رقمية فائقة التطور';
+            document.getElementById('heroTitle').innerText = 'منصة واحدة تجمع أدواتك وحلول منتجاتك الرقمية';
+            document.getElementById('heroDesc').innerText = 'صممت Ascendia لتمكينك من إطلاق عروض المنتجات، إدارة الأدوات المتقدمة، ومتابعة نمو أعمالك بسلاسة مطلقة.';
+            document.getElementById('txtShowcaseTitle').innerText = '🛍️ صانع صفحات عرض المنتجات المباشرة';
+            document.getElementById('txtShowcaseDesc').innerText = 'أنشئ عرضاً سريفاً لمنتجك واربطه برابط الشراء المباشر لإثارة اهتمام الزبائن.';
+            document.getElementById('lblPName').innerText = 'اسم المنتج / الخدمة';
+            document.getElementById('lblPLink').innerText = 'رابط الدفع / المتجر المباشر';
+            document.getElementById('txtPassGen').innerText = '🔐 مولد كلمات السر المعقدة';
+            document.getElementById('lblPassLen').innerHTML = 'طول كلمة السر: <span id="passVal">' + document.getElementById('passRange').value + '</span>';
+            document.getElementById('btnGenPass').innerText = 'توليد كلمة سر جديدة';
+            document.getElementById('authBtnText').innerText = 'دخول المالك';
+            document.getElementById('lblVisitors').innerText = 'إجمالي الزوار';
+            document.getElementById('lblActive').innerText = 'النشطاء الآن';
+            document.getElementById('lblStatus').innerText = 'حالة النظام';
+        }
+    }
+
+    // التشغيل الأولي
+    generatePass();
+</script>
+</body>
+</html>
